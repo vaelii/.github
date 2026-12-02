@@ -35,9 +35,10 @@ contributions.
 Licenses vary **by repository** — the engine (`vaelii`) is SSPL-1.0, the reader
 plugin (`vaelii-foreign`), the storage adapters (`vaelii-postgres`,
 `vaelii-sqlite`) and the model-provider clients (`vaelii-agents`) are
-Apache-2.0, and repositories published later carry their own terms
+Apache-2.0, the textbook (`vaelii-edu`) is CC BY-NC-SA 4.0, and
+repositories published later carry their own terms
 (knowledge-base data will be CC BY). The
-CLA (required by the SSPL repos; see each repo's `legal/`) assigns Vaelii LLC the
+CLA (required by the SSPL engine and by `vaelii-edu`; see each repo's `legal/`) assigns Vaelii LLC the
 rights needed to steward the license over time, including relicensing to an
 OSI-approved license without re-contacting every contributor. A move to a *more*
 open license takes nothing away from contributors or users. See each repo's

@@ -29,6 +29,7 @@ defines the vocabulary. Longer-form writing lives at
 | [vaelii-postgres](https://github.com/vaelii/vaelii-postgres) | Postgres storage targets — a record store for a KB's durable ground truth, and a snapshot sink for a KB image |
 | [vaelii-sqlite](https://github.com/vaelii/vaelii-sqlite) | SQLite storage targets — a snapshot sink for a KB image in one zero-configuration file, and a live record store |
 | [vaelii-agents](https://github.com/vaelii/vaelii-agents) | Model-provider clients and KB read tools — a provider protocol over the Messages API, Ollama and an offline stub, and read tools generated from the daemon's op table |
+| [vaelii-edu](https://github.com/vaelii/vaelii-edu) | The textbook and two courses, and the runner for their sessions |
 
 ## License
 
@@ -39,6 +40,7 @@ repository — always check the `LICENSE` in the one you're using:
 - **Foreign-format readers** ([vaelii-foreign](https://github.com/vaelii/vaelii-foreign)) — Apache-2.0.
 - **Storage adapters** ([vaelii-postgres](https://github.com/vaelii/vaelii-postgres), [vaelii-sqlite](https://github.com/vaelii/vaelii-sqlite)) — Apache-2.0.
 - **Model-provider clients and KB read tools** ([vaelii-agents](https://github.com/vaelii/vaelii-agents)) — Apache-2.0.
+- **The textbook** ([vaelii-edu](https://github.com/vaelii/vaelii-edu)) — CC BY-NC-SA 4.0.
 
 Repositories published later carry their own terms; the knowledge-base data
 (`vaelii-kb`, Q4 2026) will be CC BY. A converted corpus carries its *source's*

@@ -26,7 +26,8 @@ Contributor License Agreement — the `ICLA.md` (individual) and `CCLA.md`
 license (including an eventual move to an OSI-approved license without
 re-contacting every contributor). The **Apache-2.0** repositories —
 `vaelii-foreign`, `vaelii-postgres`, `vaelii-sqlite` and `vaelii-agents` — use
-the DCO alone, no CLA. The repo's own `CONTRIBUTING.md` and `LICENSE` say which
+the DCO alone, no CLA. The textbook (`vaelii-edu`, CC BY-NC-SA 4.0)
+requires both the DCO and the CLA. The repo's own `CONTRIBUTING.md` and `LICENSE` say which
 regime applies.
 
 ## Making a change

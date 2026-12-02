@@ -11,7 +11,8 @@ Organization-wide default. A repository may override it with its own
   maps every subsystem note, `docs/api.md` is the public surface, and
   `docs/glossary.md` defines the vocabulary. `vaelii-foreign` documents its
   readers in its own `docs/`, `vaelii-agents` its providers and tools in
-  `docs/llm.md`, and the storage adapters document themselves in their READMEs.
+  `docs/llm.md`, and the storage adapters document themselves in their READMEs, and
+  `vaelii-edu` its textbook and courses in its own tree.
 - **Questions:** open an issue on the relevant repository and say it's a
   question. Discussions are not enabled. Search the tracker first — it may be
   answered already.
