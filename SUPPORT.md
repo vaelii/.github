@@ -7,12 +7,13 @@ Organization-wide default. A repository may override it with its own
 
 - **Read the docs first.** The engine's
   [`docs/`](https://github.com/vaelii/vaelii/tree/main/docs) is the manual —
-  [`docs/index.md`](https://github.com/vaelii/vaelii/blob/main/docs/index.md)
+  [`docs/README.md`](https://github.com/vaelii/vaelii/blob/main/docs/README.md)
   maps every subsystem note, `docs/api.md` is the public surface, and
   `docs/glossary.md` defines the vocabulary. `vaelii-foreign` documents its
-  readers in its own `docs/`, `vaelii-agents` its providers and tools in
-  `docs/llm.md`, and the storage adapters document themselves in their READMEs, and
-  `vaelii-edu` its textbook and courses in its own tree.
+  readers in its own `docs/`, `vaelii-agents` its MCP server in `docs/mcp.md` and
+  its providers and tools in `docs/llm.md`, the storage adapters document
+  themselves in their READMEs, `vaelii-edu` its textbook and courses in its own
+  tree, and `vaelii-mono` its build and license in its README.
 - **Questions:** open an issue on the relevant repository and say it's a
   question. Discussions are not enabled. Search the tracker first — it may be
   answered already.

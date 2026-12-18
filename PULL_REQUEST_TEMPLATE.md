@@ -25,7 +25,7 @@ None
 
 - [ ] Commit subjects are Conventional Commits — `type(scope): subject`, scope optional.
 - [ ] Every commit is signed off under the DCO (`git commit -s`).
-- [ ] I have signed the CLA, if this repo requires one (the SSPL-licensed engine does; the Apache-2.0 repos use DCO alone).
+- [ ] I have signed the CLA, if this repo requires one (the SSPL-licensed engine, `vaelii-edu` and `vaelii-mono` do; the Apache-2.0 repositories use the DCO alone).
 - [ ] Any `Co-Authored-By:` / `Co-developed-by:` trailers credit human collaborators only.
 - [ ] New features and bug fixes have tests.
 - [ ] The repo's test/lint gates pass locally.

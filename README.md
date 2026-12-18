@@ -24,11 +24,12 @@ contribution terms) still win.
 
 ## What does *not* live here
 
-`LICENSE`, a project `README`, `DCO`, CLA files (`legal/`) and workflows are
-**not** inherited by GitHub — they must live in each repository. Vaelii's
-licenses vary by project (SSPL-1.0 for the engine, Apache-2.0 for the reader
-plugin, and other terms for what is not published yet), so a single org-wide
-license would be wrong.
+`LICENSE`, a project `README`, `DCO`, CLA files (the engine's `legal/`) and
+workflows are **not** inherited by GitHub — they must live in each repository.
+Vaelii's licenses vary by project (SSPL-1.0 for the engine, Apache-2.0 for the
+reader plugin, the storage adapters and the agents code, CC BY-NC-SA 4.0 for the
+textbook, and SIL OFL 1.1 for the typeface), so a single org-wide license would
+be wrong.
 
 ## Editing
 

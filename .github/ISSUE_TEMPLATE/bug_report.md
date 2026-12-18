@@ -24,9 +24,10 @@ Steps to trigger it — ideally a self-contained REPL snippet starting from a fr
 **Environment**
 - Repository, and version / commit:
 - Backend (if one is involved): <!-- memory | memory-dense | memory-columnar |
-                                    disk | disk-memory | disk-dense |
-                                    disk-columnar | overlay -->
-- Reached through: <!-- library | lein cli | daemon | browser | a foreign-format reader -->
+                                    disk-memory | disk-dense | disk-columnar |
+                                    disk-snapshot | disk-log | sqlite | pg-memory |
+                                    pg-disk-log | pg-snapshot | overlay -->
+- Reached through: <!-- library | lein cli | daemon | browser | MCP server | a foreign-format reader -->
 - JDK / OS:
 
 **Output**

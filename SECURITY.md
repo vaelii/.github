@@ -1,8 +1,8 @@
 # Security Policy
 
 This is the organization-wide default security policy for Vaelii repositories.
-A repository may override it with its own `SECURITY.md`, and the published ones
-do — each describes the surface it actually has.
+A repository may override it with its own `SECURITY.md`; the engine and the
+Apache-2.0 repositories ship their own, and this default covers the rest.
 
 ## Reporting a vulnerability
 
