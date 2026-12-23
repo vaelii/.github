@@ -28,6 +28,10 @@ names a party the roster has no way to admit.
 needs no network. `lein lint` runs it, so a regression in either shows up before
 a pull request meets it.
 
+`--head-sha` binds the commit list to one head. The check requires the list to fit
+one page and its last commit to be that SHA, so a head pushed while the list is read
+cannot substitute other commits for the ones tested.
+
 The heuristics in MARKERS never decide the outcome. They run on a blocked
 identity to say *why* it looks the way it does, so the failure names something
 actionable instead of a bare login. An account that announces nothing about
@@ -279,6 +283,23 @@ def die(msg):
     sys.exit(2)
 
 
+def pinned_head_problem(commits, head_sha):
+    """Why `commits` is not one page ending at `head_sha`, or None when it is.
+
+    The pull request commits endpoint returns one page per request, so a list read
+    over two requests can mix the commits of two heads. One page is one snapshot,
+    and its last commit is the head it was taken at.
+    """
+    if len(commits) > 100:
+        return (f"{len(commits)} commits is more than one page of 100, so the list "
+                f"could mix two heads")
+    last = (commits[-1].get("sha") or "").lower() if commits else ""
+    if last != head_sha.lower():
+        return (f"the last commit is {last or 'none'} and not {head_sha}, so the "
+                f"head moved while the commits were read")
+    return None
+
+
 def selftest():
     """Exercise the two rules that decide a verdict, without a network.
 
@@ -378,6 +399,17 @@ def selftest():
         urllib.request.urlopen = real
     case("roster loads from a raw API body", got, ({"alice"}, {"alice@example.com"}))
 
+    # --head-sha binds the commit list to the tested head: one page, ending at it.
+    head = "a" * 40
+    case("head check accepts one page ending at the head",
+         pinned_head_problem([{"sha": head}], head), None)
+    case("head check refuses a list ending at another commit",
+         pinned_head_problem([{"sha": "b" * 40}], head) is not None, True)
+    case("head check refuses an empty list",
+         pinned_head_problem([], head) is not None, True)
+    case("head check refuses more than one page",
+         pinned_head_problem([{"sha": head}] * 101, head) is not None, True)
+
     width = max(len(n) for n, _, _, _ in cases)
     bad = 0
     for name, good, got, want in cases:
@@ -413,6 +445,8 @@ def main():
     ap.add_argument("--roster", help="read a local roster file instead of the base branch (by hand only)")
     ap.add_argument("--selftest", action="store_true",
                     help="check the roster and matching rules against synthetic commits; no network")
+    ap.add_argument("--head-sha",
+                    help="require the pull request's commits to be one page ending at this commit SHA")
     args = ap.parse_args()
 
     if args.selftest:
@@ -423,6 +457,8 @@ def main():
         die("set GITHUB_TOKEN. The gate reads the pull request and the roster over the API.")
     if not args.repo:
         die("set --repo or GITHUB_REPOSITORY.")
+    if args.head_sha and not re.fullmatch(r"[0-9a-fA-F]{40}", args.head_sha):
+        die("--head-sha must be a 40-character commit SHA.")
 
     pr, base = args.pr, args.base
     if pr is None:
@@ -461,6 +497,11 @@ def main():
         die(f"GitHub caps this endpoint at 250 commits and this pull request reads "
             f"{len(commits)}, so any commit past that is unread and its authorship "
             f"unchecked. Rebase or split the pull request so every commit is readable.")
+
+    if args.head_sha:
+        problem = pinned_head_problem(commits, args.head_sha)
+        if problem:
+            die(f"pull request #{pr}: {problem}. Nothing was checked.")
 
     logins, emails, owner_of = load_roster(args.repo, base, token, args.roster)
 
